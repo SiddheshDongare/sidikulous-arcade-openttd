@@ -41,7 +41,12 @@ public:
 	 */
 	static constexpr bool IsSurveyPossible()
 	{
+#ifdef __EMSCRIPTEN__
+		/* Sidikulous Arcade web build: no outbound survey, and no question about it. */
+		return false;
+#else
 		return true;
+#endif
 	}
 
 private:

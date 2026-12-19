@@ -1322,6 +1322,11 @@ void NetworkStartUp()
 
 	/* Network is available */
 	_network_available = NetworkCoreInitialize();
+#ifdef __EMSCRIPTEN__
+	/* Sidikulous Arcade web build: single player only. No game coordinator, server list,
+	 * content service (BaNaNaS) or any other connection to third-party hosts. */
+	_network_available = false;
+#endif
 	_network_dedicated = false;
 
 	_network_game_info = {};

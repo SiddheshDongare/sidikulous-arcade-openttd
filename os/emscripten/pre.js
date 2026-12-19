@@ -1,9 +1,7 @@
 Module.arguments.push('-mnull', '-snull', '-vsdl');
 Module['websocket'] = { url: function(host, port, proto) {
-    /* openttd.org hosts a WebSocket proxy for the content service. */
-    if (host == "content.openttd.org" && port == 3978 && proto == "tcp") {
-        return "wss://bananas-server.openttd.org/";
-    }
+    /* Sidikulous Arcade: networking is disabled in this build (see network.cpp), so nothing
+     * should ever get here; the BaNaNaS content proxy mapping is removed on purpose. */
 
     /* Everything else just tries to make a default WebSocket connection.
      * If you run your own server you can setup your own WebSocket proxy in
